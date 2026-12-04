@@ -260,6 +260,37 @@
     };
     document.addEventListener('pointerdown', ripple);
 
+    /* ---------- 前台 ⇄ 後台 切換：兩個箭頭交換位置、整個圖示轉一圈，再換頁 ---------- */
+    var swBtn = document.querySelector('.switch-btn');
+    var swGo = function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // 開新分頁時照常
+      e.preventDefault();
+      if (swBtn.dataset.busy) return;
+      swBtn.dataset.busy = '1';
+      var svg = swBtn.querySelector('svg');
+      var ring = document.createElement('span');
+      ring.className = 'switch-ring'; ring.setAttribute('aria-hidden', 'true');
+      swBtn.appendChild(ring);
+      var went = false, go = function () { if (!went) { went = true; location.href = swBtn.href; } };
+      setTimeout(go, 1200);   // 保險：分頁在背景時動畫會暫停，最多 1.2 秒一定換頁
+      gsap.timeline({ onComplete: go })
+        .to(swBtn, { scale: .86, duration: .12, ease: 'power2.out' })
+        .to(swBtn, { scale: 1.08, duration: .3, ease: 'back.out(3)' })
+        .to(swBtn, { scale: 1, duration: .25, ease: 'power2.out' })
+        .fromTo(svg, { rotation: 0 }, { rotation: 360, duration: .75, ease: 'power3.inOut', transformOrigin: '50% 50%' }, .05)
+        .to(swBtn.querySelector('.sw-a'), { x: 5, duration: .28, ease: 'power2.inOut', yoyo: true, repeat: 1 }, .1)
+        .to(swBtn.querySelector('.sw-b'), { x: -5, duration: .28, ease: 'power2.inOut', yoyo: true, repeat: 1 }, .1)
+        .fromTo(ring, { scale: 1, autoAlpha: .7 }, { scale: 1.9, autoAlpha: 0, duration: .65, ease: 'power2.out' }, .1)
+        .to(swBtn, { boxShadow: '0 0 26px rgba(212,175,105,.6)', duration: .25, yoyo: true, repeat: 1 }, .1);
+    };
+    if (swBtn) swBtn.addEventListener('click', swGo);
+    /* 從另一邊切換過來時，按鈕轉回來迎接 */
+    if (swBtn && sessionStorage.getItem('hr_switched')) {
+      sessionStorage.removeItem('hr_switched');
+      gsap.fromTo(swBtn.querySelector('svg'), { rotation: -180, scale: .6 }, { rotation: 0, scale: 1, duration: .7, ease: 'back.out(1.8)', transformOrigin: '50% 50%', clearProps: 'transform' });
+    }
+    if (swBtn) swBtn.addEventListener('click', function () { try { sessionStorage.setItem('hr_switched', '1'); } catch (er) {} });
+
     /* ---------- 頁尾 ---------- */
     var foot = document.querySelector('.site-footer');
     if (foot) gsap.from($('img, .tag, .foot-info li, .copy', foot), { autoAlpha: 0, y: 14, duration: .6, stagger: .08, ease: EASE,
@@ -268,6 +299,7 @@
     return function () {
       document.removeEventListener('click', pop);
       document.removeEventListener('pointerdown', ripple);
+      if (swBtn) swBtn.removeEventListener('click', swGo);
     };
   });
 

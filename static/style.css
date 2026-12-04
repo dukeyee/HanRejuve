@@ -939,3 +939,11 @@ html.gsap .reveal, html.gsap.js-reveal .hero .reveal { transform: none; transiti
 .btn.ghost .ripple { background: radial-gradient(circle, rgba(212, 175, 105, .5), rgba(212, 175, 105, 0) 70%); }
 /* 金色漸層標題拆字後，每個字各自套用金色（有位移時父層的漸層畫不到子元素） */
 .gold-text .nw, .gold-text .ch { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 前台 ⇄ 後台 切換按鈕：滑過時兩個箭頭微微錯開，點下去有交換動畫 */
+.switch-btn { position: relative; }
+.switch-btn .sw-a, .switch-btn .sw-b { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.switch-btn:hover .sw-a { transform: translateX(1.6px); }
+.switch-btn:hover .sw-b { transform: translateX(-1.6px); }
+.switch-ring { position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--gold); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .switch-btn .sw-a, .switch-btn .sw-b { transition: none; } }
