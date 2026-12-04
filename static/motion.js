@@ -188,17 +188,29 @@
       ['.coupon-list > .coupon', { y: 30, rotateX: -10, transformPerspective: 900 }],
       ['.booking-item', { x: -20 }],
       ['.msg-row', { x: -16 }],
-      ['#booking-form > .step', { y: 24 }],
-      ['.cat-list:not(.home) > .cat, .cat-list:not(.home) > .cat-single', { x: -16 }],
+      ['#booking-form > .step > h2, #booking-form > .step > p, #booking-form .date-strip, #booking-form #slots, #booking-form .coupon-pick', { y: 18 }],
+      ['.cat-list:not(.home) > .cat, .cat-list:not(.home) > .cat-single', { x: -18 }],
       ['.stats > .stat', { y: 18, scale: .97 }],
       ['.auth-card', { y: 26, scale: .98 }]
     ];
+    /* 每個項目「捲到畫面裡」才播放；同時進入畫面的會一起依序出現。
+       （之前是一載入就全部播放，畫面下方的項目在捲到之前就播完了，看起來像沒有動畫） */
+    var seen = new Set();
     lists.forEach(function (row) {
-      var els = $(row[0]);
+      var els = $(row[0]).filter(function (e) { return !seen.has(e); });
       if (!els.length) return;
-      var vars = Object.assign({ autoAlpha: 0, duration: .65, stagger: .08, ease: EASE, clearProps: 'transform,opacity,visibility' }, row[1]);
-      if (els[0].getBoundingClientRect().top < innerHeight) gsap.from(els, Object.assign(vars, { delay: .1 }));
-      else ScrollTrigger.batch(els, { start: 'top 92%', once: true, onEnter: function (b) { gsap.from(b, Object.assign({}, vars)); } });
+      els.forEach(function (e) { seen.add(e); });
+      var from = Object.assign({ autoAlpha: 0 }, row[1]);
+      var props = Object.keys(from).filter(function (k) { return k !== 'transformPerspective'; });
+      gsap.set(els, from);
+      ScrollTrigger.batch(els, {
+        start: 'top 95%', once: true,
+        onEnter: function (batch) {
+          var to = { duration: .65, stagger: .08, ease: EASE, overwrite: true, clearProps: 'transform,opacity,visibility' };
+          props.forEach(function (k) { to[k] = k === 'autoAlpha' ? 1 : (k === 'scale' ? 1 : 0); });
+          gsap.to(batch, to);
+        }
+      });
     });
     var authLogo = document.querySelector('.auth-logo');
     if (authLogo) gsap.from(authLogo, { autoAlpha: 0, y: -14, scale: .8, duration: .8, delay: .2, ease: 'back.out(1.8)' });

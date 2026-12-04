@@ -101,12 +101,47 @@
     }
     function schedule() { clearTimeout(timer); timer = setTimeout(poll, open ? OPEN_POLL_MS : IDLE_POLL_MS); }
 
+    /* 開關動畫：以客服按鈕為起點，往左上方展開；關閉時縮回按鈕 */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let animTimer = null;
+    function setOrigin() {
+      const f = fab.getBoundingClientRect(), p = panel.getBoundingClientRect();
+      if (!f.width) {                         // 手機全螢幕時按鈕被藏起來：用右下角當起點
+        panel.style.setProperty('--ox', (p.width - 41) + 'px');
+        panel.style.setProperty('--oy', (p.height - 47) + 'px');
+        return;
+      }
+      panel.style.setProperty('--ox', (f.left + f.width / 2 - p.left) + 'px');
+      panel.style.setProperty('--oy', (f.top + f.height / 2 - p.top) + 'px');
+    }
     function setOpen(v) {
+      if (open === v) return;
       open = v;
-      panel.hidden = !v;
-      fab.classList.toggle('active', v);
-      document.body.classList.toggle('chat-open', v);
-      if (v) { poll(); setTimeout(() => input.focus(), 50); } else schedule();
+      clearTimeout(animTimer);
+      const animate = !calm.matches;
+      if (v) {
+        panel.hidden = false;
+        if (animate) {
+          setOrigin();
+          panel.classList.remove('closing');
+          void panel.offsetWidth;            // 重新開始動畫
+          panel.classList.add('opening');
+          animTimer = setTimeout(() => panel.classList.remove('opening'), 700);
+        }
+        fab.classList.add('active');
+        document.body.classList.add('chat-open');
+        poll(); setTimeout(() => input.focus({ preventScroll: true }), animate ? 380 : 50);
+      } else {
+        fab.classList.remove('active');
+        const done = () => { panel.hidden = true; panel.classList.remove('closing'); document.body.classList.remove('chat-open'); };
+        if (animate) {
+          setOrigin();
+          panel.classList.remove('opening');
+          panel.classList.add('closing');
+          animTimer = setTimeout(done, 380);
+        } else done();
+        schedule();
+      }
     }
     fab.addEventListener('click', () => setOpen(!open));
     document.getElementById('chat-close').addEventListener('click', () => setOpen(false));
