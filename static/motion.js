@@ -189,7 +189,7 @@
       ['.booking-item', { x: -20 }],
       ['.msg-row', { x: -16 }],
       ['#booking-form > .step', { y: 24 }],
-      ['.cat-list:not(.home) > .cat', { x: -16 }],
+      ['.cat-list:not(.home) > .cat, .cat-list:not(.home) > .cat-single', { x: -16 }],
       ['.stats > .stat', { y: 18, scale: .97 }],
       ['.auth-card', { y: 26, scale: .98 }]
     ];

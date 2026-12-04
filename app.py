@@ -70,6 +70,18 @@ def load_secret():
 
 
 app = Flask(__name__)
+
+
+@app.url_defaults
+def static_version(endpoint, values):
+    """CSS／JS 網址加上檔案修改時間（?v=...），更新網站後瀏覽器會載入新版，不會用舊的快取。"""
+    if endpoint == "static" and "filename" in values and "v" not in values:
+        fn = values["filename"]
+        if fn.endswith((".css", ".js")):
+            try:
+                values["v"] = int(os.path.getmtime(os.path.join(app.static_folder, fn)))
+            except OSError:
+                pass
 app.config.update(
     SECRET_KEY=load_secret(),
     SESSION_COOKIE_HTTPONLY=True,
