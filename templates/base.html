@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="preload" as="image" href="{{ url_for('static', filename='img/monogram.png') }}">
   <script>
+    /* 開啟動畫時，先把要淡入的元素藏起來，避免閃一下 */
+    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal'); } catch (e) {}
     /* 開場動畫：每次造訪（同一個瀏覽器分頁）只播放一次 */
     try {
       if (!sessionStorage.getItem('hr_intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -125,9 +127,13 @@
 <script src="{{ url_for('static', filename='viewer.js') }}"></script>
 {% if current_user and current_user.email_verified and not current_user.is_admin and not is_admin_area %}{% include "_chat_widget.html" %}{% endif %}
 {% if current_user and (current_user.is_admin or current_user.email_verified) %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="{{ url_for('static', filename='motion.js') }}"></script>
 <script>
-  /* 捲動時元素依序淡入（尊重「減少動態效果」設定） */
+  /* 備用：GSAP 沒載入時，用 CSS 讓元素捲動時依序淡入 */
   (function () {
+    if (window.gsap && window.ScrollTrigger) return;
     var els = document.querySelectorAll('.reveal');
     if (!els.length) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

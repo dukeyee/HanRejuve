@@ -910,3 +910,32 @@ html.hr-intro main { animation: none; }
   .visit-inner { padding: 26px 20px; }
   .visit-cta .btn { width: 100%; }
 }
+
+/* ---------- GSAP 動畫用 ---------- */
+html.gsap .reveal, html.gsap.js-reveal .hero .reveal { transform: none; transition: none; }
+.ch { display: inline-block; }
+.slogan .nw { will-change: transform; }
+.hero { position: relative; }
+.hero > :not(.gold-dust) { position: relative; z-index: 1; }
+.gold-dust { position: absolute; inset: -20px -20px 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.gold-dust i {
+  position: absolute; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff3cf 0%, #d4af69 45%, transparent 70%);
+  box-shadow: 0 0 6px rgba(243, 217, 152, .7);
+}
+.how-steps { position: relative; }
+.how-steps li { z-index: 1; }
+.how-line {
+  position: absolute; left: 10%; right: 10%; top: 46px; height: 1px; z-index: 0; transform-origin: left center;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+}
+@media (max-width: 720px) { .how-line { display: none; } }
+.visit-sheen {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 35%; pointer-events: none; z-index: 2;
+  background: linear-gradient(100deg, transparent, rgba(255, 240, 200, .14), transparent); transform: skewX(-18deg);
+}
+.btn { position: relative; overflow: hidden; }
+.ripple { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 220, .55), rgba(255, 246, 220, 0) 70%); }
+.btn.ghost .ripple { background: radial-gradient(circle, rgba(212, 175, 105, .5), rgba(212, 175, 105, 0) 70%); }
+/* 金色漸層標題拆字後，每個字各自套用金色（有位移時父層的漸層畫不到子元素） */
+.gold-text .nw, .gold-text .ch { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
