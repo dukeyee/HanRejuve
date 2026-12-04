@@ -1,29 +1,58 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block content %}
 <section class="hero">
-  <img class="hero-logo" src="{{ url_for('static', filename='img/logo-full.jpg') }}" alt="{{ S.shop_name }}">
-  <p class="slogan gold-text">{{ S.shop_tagline }}</p>
-  <p>科技煥膚 · 定制之美 · 由內而外</p>
-  <a class="btn lg" href="{{ url_for('book') }}">立即線上預約</a>
+  <div class="hero-media reveal">
+    <img class="hero-logo" src="{{ url_for('static', filename='img/logo-full.jpg') }}" alt="{{ S.shop_name }}" width="420" height="420">
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow reveal">AESTHETIC · ANTI-AGING · REJUVENATION</p>
+    <h1 class="slogan gold-text reveal">{% for part in S.shop_tagline.replace('・', '·').split('·') %}<span class="nw">{{ part.strip() }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</h1>
+    <p class="hero-sub reveal">科技煥膚 · 定制之美 · 由內而外</p>
+    <div class="hero-cta reveal">
+      <a class="btn lg shine" href="{{ url_for('book') }}">立即線上預約</a>
+      <a class="btn lg ghost" href="#services">查看服務項目</a>
+    </div>
+  </div>
 </section>
 
-<section id="services">
-  <div class="section-title">
+<section class="features">
+  <div class="feature reveal">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+    <strong>專業團隊</strong><span>經驗豐富 · 一對一定制</span>
+  </div>
+  <div class="feature reveal">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg></div>
+    <strong>安全有效</strong><span>正規儀器 · 安心變美</span>
+  </div>
+  <div class="feature reveal">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
+    <strong>品質服務</strong><span>貼心服務 · 全程陪護</span>
+  </div>
+  <div class="feature reveal">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M12 20L8.5 9 12 4l3.5 5L12 20"/></svg></div>
+    <strong>效果保障</strong><span>科學方案 · 效果看得見</span>
+  </div>
+</section>
+
+<section id="services" class="home-section">
+  <div class="section-title reveal">
     <span class="en">OUR TREATMENTS</span>
     <h2 class="gold-text">服務項目</h2>
+    <span class="ornament" aria-hidden="true"></span>
   </div>
   <div class="cat-list home">
     {% for c in catalog %}
     {% if c.single %}
       {% set s = c.services[0] %}
-      <div class="cat single">
+      <div class="cat single reveal">
         <div class="cat-row">
           <span><strong>{{ c.name }}</strong>{% if s.description or c.description %}<span class="muted small cat-desc">{{ s.description or c.description }}</span>{% endif %}</span>
           <span class="cat-right"><a class="btn sm" href="{{ url_for('book', service=s.id) }}">預約</a></span>
         </div>
       </div>
     {% else %}
-      <details class="cat" name="home-cat">
+      <details class="cat reveal" name="home-cat">
         <summary>
           <span><strong>{{ c.name }}</strong>{% if c.description %}<span class="muted small cat-desc">{{ c.description }}</span>{% endif %}</span>
           <span class="cat-count">{{ c.services|length }} 項<span class="chev"></span></span>
@@ -44,22 +73,34 @@
   </div>
 </section>
 
-<section class="features">
-  <div class="feature">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-    <strong>專業團隊</strong><span>經驗豐富 · 一對一定制</span>
+<section class="home-section">
+  <div class="section-title reveal">
+    <span class="en">HOW TO BOOK</span>
+    <h2 class="gold-text">預約流程</h2>
+    <span class="ornament" aria-hidden="true"></span>
   </div>
-  <div class="feature">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg></div>
-    <strong>安全有效</strong><span>正規儀器 · 安心變美</span>
-  </div>
-  <div class="feature">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
-    <strong>品質服務</strong><span>貼心服務 · 全程陪護</span>
-  </div>
-  <div class="feature">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12l3 5-9 11L3 9l3-5z"/><path d="M3 9h18M12 20L8.5 9 12 4l3.5 5L12 20"/></svg></div>
-    <strong>效果保障</strong><span>科學方案 · 效果看得見</span>
+  <ol class="how-steps">
+    <li class="reveal"><span class="how-ic">{{ icon('list') }}</span><span class="how-no">01</span><strong>選擇項目</strong><span>瀏覽服務項目，挑選想體驗的療程</span></li>
+    <li class="reveal"><span class="how-ic">{{ icon('calendar') }}</span><span class="how-no">02</span><strong>選擇時間</strong><span>選擇方便的日期與時段，可使用優惠券</span></li>
+    <li class="reveal"><span class="how-ic">{{ icon('sparkle') }}</span><span class="how-no">03</span><strong>到店體驗</strong><span>準時到店，由專人為你服務</span></li>
+  </ol>
+</section>
+
+<section class="visit reveal">
+  <div class="visit-inner">
+    <div>
+      <span class="en">VISIT US</span>
+      <h2 class="gold-text">歡迎蒞臨</h2>
+      <ul class="visit-list">
+        {% if S.shop_address %}<li>{{ icon('pin') }}<a href="https://www.google.com/maps/search/?api=1&query={{ S.shop_address|urlencode }}" target="_blank" rel="noopener">{{ S.shop_address }}</a></li>{% endif %}
+        {% if S.shop_phone %}<li>{{ icon('phone') }}<a href="tel:{{ S.shop_phone }}">{{ S.shop_phone }}</a></li>{% endif %}
+        <li>{{ icon('clock') }}<span>營業時間 {{ S.open_time }} – {{ S.close_time }}</span></li>
+      </ul>
+    </div>
+    <div class="visit-cta">
+      {% if S.booking_notice %}<p class="muted">{{ S.booking_notice }}</p>{% endif %}
+      <a class="btn lg shine" href="{{ url_for('book') }}">立即線上預約 {{ icon('arrow') }}</a>
+    </div>
   </div>
 </section>
 {% endblock %}

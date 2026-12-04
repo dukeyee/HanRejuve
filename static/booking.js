@@ -160,7 +160,7 @@
       line = (EN ? `${d.getDate()} ${MON[d.getMonth()]} (${WD[d.getDay()]})` : `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`) +(timeInput.value ? ` ${timeInput.value}` : ' · ' + T('請選擇時間'));
     }
     const cp = selectedCoupon();
-    if (cp) line += `<br>🎫 ${cp.dataset.name} · ${T('體驗價')} ${cp.dataset.price}`;
+    if (cp) line += `<br><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 5.5v13" stroke-dasharray="1.6 2.2"/></svg> ${cp.dataset.name} · ${T('體驗價')} ${cp.dataset.price}`;
     sumText.innerHTML = `<strong>${svc.name}</strong>${line}`;
   }
 

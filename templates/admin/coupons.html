@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}優惠券 · {{ S.shop_name }}{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>優惠券</h1>
   <div class="actions">
     <a class="btn" href="{{ url_for('admin_coupon_edit') }}">＋ 新增優惠券</a>
-    <a class="btn ghost" href="{{ url_for('admin_coupon_send') }}">🎫 發送優惠券</a>
+    <a class="btn ghost" href="{{ url_for('admin_coupon_send') }}">{{ icon('ticket') }} 發送優惠券</a>
   </div>
 </div>
 <p class="muted small">勾選「新人禮」的優惠券，會在會員註冊時自動放進他的收件箱。會員預約時選擇優惠券，就以體驗價計算；預約取消時優惠券自動退回。</p>

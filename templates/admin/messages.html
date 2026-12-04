@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}公告信件 · {{ S.shop_name }}{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>公告信件</h1>
   <div class="actions">
     <a class="btn" href="{{ url_for('admin_announcement_new') }}">＋ 發佈活動公告</a>
-    <a class="btn ghost" href="{{ url_for('admin_coupon_send') }}">🎫 發送優惠券</a>
+    <a class="btn ghost" href="{{ url_for('admin_coupon_send') }}">{{ icon('ticket') }} 發送優惠券</a>
   </div>
 </div>
 

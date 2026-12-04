@@ -109,11 +109,14 @@
 </main>
 {% if not is_admin_area %}
 <footer class="site-footer">
-  <img src="{{ url_for('static', filename='img/monogram.png') }}" alt="{{ S.shop_name }}"><br>
+  <img src="{{ url_for('static', filename='img/monogram.png') }}" alt="{{ S.shop_name }}" width="44" height="44">
   <div class="tag">AESTHETIC · ANTI-AGING · REJUVENATION</div>
-  {% if S.shop_address %}{{ S.shop_address }}<br>{% endif %}
-  {% if S.shop_phone %}預約專線 <a href="tel:{{ S.shop_phone }}">{{ S.shop_phone }}</a><br>{% endif %}
-  營業時間 {{ S.open_time }} – {{ S.close_time }}
+  <ul class="foot-info">
+    {% if S.shop_address %}<li>{{ icon('pin') }}<a href="https://www.google.com/maps/search/?api=1&query={{ S.shop_address|urlencode }}" target="_blank" rel="noopener">{{ S.shop_address }}</a></li>{% endif %}
+    {% if S.shop_phone %}<li>{{ icon('phone') }}<span>預約專線 <a href="tel:{{ S.shop_phone }}">{{ S.shop_phone }}</a></span></li>{% endif %}
+    <li>{{ icon('clock') }}<span>營業時間 {{ S.open_time }} – {{ S.close_time }}</span></li>
+  </ul>
+  <div class="copy">© {{ now.year }} {{ S.shop_name }}</div>
 </footer>
 {% endif %}
 <script>window.I18N = {{ i18n_js|tojson }}; window.T = s => window.I18N[s] || s;</script>
@@ -122,6 +125,34 @@
 <script src="{{ url_for('static', filename='viewer.js') }}"></script>
 {% if current_user and current_user.email_verified and not current_user.is_admin and not is_admin_area %}{% include "_chat_widget.html" %}{% endif %}
 {% if current_user and (current_user.is_admin or current_user.email_verified) %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endif %}
+<script>
+  /* 捲動時元素依序淡入（尊重「減少動態效果」設定） */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (e) { e.classList.add('in'); }); return;
+    }
+    document.documentElement.classList.add('js-reveal');
+    var pending = Array.prototype.slice.call(els), ticking = false;
+    function check() {
+      ticking = false;
+      var limit = window.innerHeight * 0.94, n = 0;
+      pending = pending.filter(function (e) {
+        if (e.getBoundingClientRect().top > limit) return true;   // 還在畫面下方
+        e.style.transitionDelay = Math.min(n++ * 70, 350) + 'ms';
+        e.classList.add('in');
+        setTimeout(function () { e.classList.remove('reveal', 'in'); e.style.transitionDelay = ''; }, 1200);  // 動畫結束後恢復原本的滑過效果
+        return false;
+      });
+      if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    check();
+  })();
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
