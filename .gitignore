@@ -28,3 +28,4 @@ Thumbs.db
 
 # 客人的服務紀錄照片（個資，不可上傳）
 private_uploads/
+backups/
